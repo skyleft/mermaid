@@ -54,7 +54,11 @@ jobs:
       - name: Upload screenshots to Argos
         if: ${{ !cancelled() }}
         env:
+          # v13's own Argos project, as in ci.yml's visual job. With the token, Argos takes the
+          # project from the token; without one (a tokenless upload) this names it, because v12's
+          # project (mermaid/mermaid) is linked to the same repository.
           ARGOS_TOKEN: ${{ secrets.ARGOS_TOKEN_V13 }}
+          ARGOS_PROJECT: atlantians/mermaid-v13
           ARGOS_REFERENCE_BRANCH: mermaid-v13
           ARGOS_BUILD_NAME: nightly
           # D703: compared with the last approved nightly and never auto-approved. In CI mode,
